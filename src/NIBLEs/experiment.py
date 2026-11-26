@@ -1207,16 +1207,16 @@ class Experiment():
             grad1 = np.pi*np.linspace(-grad_amp[1], grad_amp[1], shape[1])
             hann1 = np.square(np.cos(grad1/(2*grad_amp[1])))
             hann = hann0*hann1.reshape(-1,1)
-            self.signal = data*hann
+            data = data*hann
             file_name = file_name + "_hannFiltered"
         # Calculate, plot, and save signal magnitude data
         signal_mag = np.abs(data)
         # Apply FFT to data
         if n_dim == 1:
-            image_data = np.fft.ifft(self.signal)
+            image_data = np.fft.ifft(data)
             self.image = abs(np.fft.fftshift(image_data))
         elif n_dim == 2:
-            image_data = np.fft.ifft2(self.signal)
+            image_data = np.fft.ifft2(data)
             self.image = abs(np.fft.fftshift(image_data))
         # Save k-space magnitude data and image as .csv files
         if save_flag_csv is True:

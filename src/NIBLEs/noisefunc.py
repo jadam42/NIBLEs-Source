@@ -44,7 +44,7 @@ def known_kspace_snr(noise_params, signal, b0, n_acq, GAMMA, RNG):
         as signal.
     """
 
-    shape = signal.shape()
+    shape = signal.shape
     noise_dev = np.max(np.abs(signal))/noise_params
 
     noise_mat = (RNG.normal(0, noise_dev, shape)
@@ -90,7 +90,7 @@ def known_image_snr(noise_params, image, b0, n_acq, GAMMA, RNG):
         as image.
     """
 
-    shape = image.shape()
+    shape = image.shape
     avg_signal = np.average(image[noise_params[1]:noise_params[2],
                                   noise_params[3]:noise_params[4]])
     noise_dev = avg_signal/noise_params[0]
@@ -134,7 +134,7 @@ def known_noise_variance(noise_params, signal, b0, n_acq, GAMMA, RNG):
         Numpy array of random real noise, with the same dimensions
         as image.
     """
-    shape = signal.shape()
+    shape = signal.shape
     noise_var = noise_params
     noise_mat = np.zeros(shape, dtype = 'complex')
 

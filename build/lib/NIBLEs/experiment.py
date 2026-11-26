@@ -143,6 +143,7 @@ class Experiment():
         self.phi = 0
         self.flip_angle = 0
         self.flip_angle_array = 0
+        self.mag_xy_arr = 0
         self.del_omega = 0
         self.carrier_freq = 0
         self.n_lobes = 0
@@ -549,6 +550,7 @@ class Experiment():
                 self.flip_angle_array[-1] = 0
         # Set final pulse to full 90 degrees
         self.flip_angle_array[-1] = 90
+        self.mag_xy_arr = mag_xy_arr
         # Save element parameters to text output
         self.print_list.extend(['Variable Flip Angles Calculated:',
                                f"flip_angle_array = {self.flip_angle_array}",
@@ -1205,16 +1207,16 @@ class Experiment():
             grad1 = np.pi*np.linspace(-grad_amp[1], grad_amp[1], shape[1])
             hann1 = np.square(np.cos(grad1/(2*grad_amp[1])))
             hann = hann0*hann1.reshape(-1,1)
-            self.signal = data*hann
+            data = data*hann
             file_name = file_name + "_hannFiltered"
         # Calculate, plot, and save signal magnitude data
         signal_mag = np.abs(data)
         # Apply FFT to data
         if n_dim == 1:
-            image_data = np.fft.ifft(self.signal)
+            image_data = np.fft.ifft(data)
             self.image = abs(np.fft.fftshift(image_data))
         elif n_dim == 2:
-            image_data = np.fft.ifft2(self.signal)
+            image_data = np.fft.ifft2(data)
             self.image = abs(np.fft.fftshift(image_data))
         # Save k-space magnitude data and image as .csv files
         if save_flag_csv is True:
