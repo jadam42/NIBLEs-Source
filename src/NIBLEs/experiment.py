@@ -143,6 +143,7 @@ class Experiment():
         self.phi = 0
         self.flip_angle = 0
         self.flip_angle_array = 0
+        self.mag_xy_arr = 0
         self.del_omega = 0
         self.carrier_freq = 0
         self.n_lobes = 0
@@ -549,6 +550,7 @@ class Experiment():
                 self.flip_angle_array[-1] = 0
         # Set final pulse to full 90 degrees
         self.flip_angle_array[-1] = 90
+        self.mag_xy_arr = mag_xy_arr
         # Save element parameters to text output
         self.print_list.extend(['Variable Flip Angles Calculated:',
                                f"flip_angle_array = {self.flip_angle_array}",
